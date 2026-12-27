@@ -1,13 +1,12 @@
 """Builds the profile art: python3 assets/studio/build.py (from the repo root).
 
 Writes assets/office.svg, assets/tools.svg and assets/seat.svg.
-The portrait comes from assets/studio/me.jpg.
+The character (me) is drawn in assets/studio/me.py.
 """
 
 import os
 
-from PIL import Image, ImageEnhance
-
+import me
 from pix import Canvas, svg, text_width
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -74,15 +73,7 @@ def lights(c, x0, x1, y):
     c.base()
 
 
-def portrait(size):
-    img = Image.open(os.path.join(HERE, "me.jpg")).convert("RGB")
-    img = img.resize(size, Image.LANCZOS)
-    img = ImageEnhance.Contrast(img).enhance(1.12)
-    img = ImageEnhance.Color(img).enhance(1.1)
-    return img.quantize(24, method=Image.Quantize.MEDIANCUT).convert("RGB")
-
-
-def skyline(c, x0, y0, w, h):
+def skyline(c, x0, y0, w, h, towers=True):
     """Sunset over Riyadh, with the Kingdom Centre and Al Faisaliah."""
     band = h // len(SKY)
     for i, col in enumerate(SKY):
@@ -97,6 +88,9 @@ def skyline(c, x0, y0, w, h):
                        (w - 22, 8, 11), (w - 14, 14, 7)]:
         if bx < w:
             c.rect(x0 + bx, base - bh, min(bw, w - bx), bh, CITY)
+    if not towers:
+        c.rect(x0, base, w, h - (base - y0), DUNE)
+        return
     # Kingdom Centre: tapering tower with an opening near the top
     kx = x0 + 24
     for j in range(30):
@@ -113,6 +107,15 @@ def skyline(c, x0, y0, w, h):
         c.rect(fx - half, base - j, half * 2 + 1, 1, CITY2)
     c.rect(fx - 1, base - 21, 3, 3, GLOW)
     c.rect(x0, base, w, h - (base - y0), DUNE)
+
+
+# Eyes close for a moment every few seconds; the two layers are out of step.
+BLINK = (
+    ".blink,.blink2{opacity:0}"
+    ".blink{animation:bk 4.2s step-end infinite}"
+    ".blink2{animation:bk 5.3s step-end 1.1s infinite}"
+    "@keyframes bk{0%{opacity:0}94%{opacity:1}98%{opacity:0}}"
+)
 
 
 def office():
@@ -175,31 +178,28 @@ def office():
     c.rect(268, dy + 5, 4, 39, WOOD2)
     c.rect(160, dy + 14, 110, 2, WOOD2)
 
-    # laptop with code being typed
-    lx, ly = 178, 80
-    c.rect(lx, ly, 50, 32, GREY2)
-    c.frame(lx, ly, 50, 32, INK)
-    c.rect(lx + 2, ly + 2, 46, 28, INK)
-    c.rect(lx - 6, ly + 31, 62, 2, GREY)
-    c.rect(lx - 6, ly + 32, 62, 1, INK2)
-    code = [
-        [(4, YEL), (8, GREY2)],
-        [(2, None), (6, "#8fd3a8"), (10, GREY2)],
-        [(2, None), (4, "#e98a6f"), (12, GREY2)],
-        [(2, None), (9, "#8fb4ee"), (6, GREY2)],
-        [(4, YEL)],
-        [(5, "#8fd3a8"), (14, GREY2)],
-    ]
-    for n, line in enumerate(code):
-        c.layer(f"k{n}")
-        x = lx + 5
-        for w, col in line:
-            if col:
-                c.rect(x, ly + 5 + n * 4, w, 2, col)
-            x += w + 2
-    c.layer("cur")
-    c.rect(lx + 5, ly + 5 + len(code) * 4, 3, 2, PAPER)
+    # me at the desk, behind my laptop
+    lx, ly = 182, 96
+    me.bust(c, lx + 1, 68, "blink2")
+    c.layer("ha")
+    c.rect(lx - 3, ly + 13, 4, 3, me.PAL["s"])
+    c.frame(lx - 4, ly + 12, 6, 5, INK)
+    c.rect(lx - 3, ly + 13, 4, 3, me.PAL["s"])
+    c.layer("hb")
+    c.rect(lx + 33, ly + 13, 4, 3, me.PAL["s"])
+    c.frame(lx + 32, ly + 12, 6, 5, INK)
+    c.rect(lx + 33, ly + 13, 4, 3, me.PAL["s"])
     c.base()
+    c.rect(lx, ly, 36, 16, GREY2)
+    c.frame(lx, ly, 36, 16, INK)
+    c.rect(lx + 1, ly + 14, 34, 1, GREY)
+    # stickers on the lid
+    c.rect(lx + 5, ly + 4, 6, 4, BLUE)
+    c.rect(lx + 14, ly + 3, 5, 5, "#8fd3a8")
+    c.rect(lx + 22, ly + 5, 8, 3, RED)
+    c.rect(lx + 9, ly + 9, 7, 3, YEL)
+    c.rect(lx + 16, ly + 6, 3, 3, CREAM)
+    c.rect(lx - 4, ly + 16, 44, 1, INK2)
 
     # phone on a stand showing an app
     fx, fy = 238, 88
@@ -245,9 +245,9 @@ def office():
     c.rect(bx + 1, by + 9, bw - 2, 18, RED)
     c.text(bx + 8, by + 11, "TECH LEAD", CREAM, 2)
 
-    img = portrait((46, 58))
     c.rect(bx + 6, by + 32, 50, 62, INK)
-    c.image(bx + 8, by + 34, img)
+    skyline(c, bx + 8, by + 34, 46, 58, towers=False)
+    me.bust(c, bx + 14, by + 58)
 
     c.text(bx + 62, by + 36, "Fadwa", INK, 2)
     c.text(bx + 62, by + 56, "Ali", INK, 2)
@@ -272,11 +272,10 @@ def office():
         ".ping{animation:pg 6s step-end infinite}"
         "@keyframes pg{0%{opacity:0}60%{opacity:1}95%{opacity:0}}"
     )
-    n = 6
-    for i in range(n):
-        start = round(i * 80 / n, 2)
-        css += (f".k{i}{{animation:k{i} 9s step-end infinite}}"
-                f"@keyframes k{i}{{0%{{opacity:0}}{start}%{{opacity:1}}92%{{opacity:0}}}}")
+    css += BLINK + (
+        ".ha{animation:cu .5s step-end infinite}"
+        ".hb{animation:cu .5s step-end infinite reverse}"
+    )
     return c, css
 
 
@@ -295,40 +294,58 @@ TOOLS = [
 
 
 def tools():
-    c = Canvas(282, 150)
-    # board
-    c.rect(4, 2, 274, 122, WOOD)
-    c.frame(4, 2, 274, 122, INK)
-    c.rect(9, 7, 264, 112, FELT)
-    c.frame(8, 6, 266, 114, WOOD2)
-    for y in range(11, 118, 6):
-        for x in range(13, 272, 6):
+    # lay the tags out in rows that fit the board, keeping their order
+    inner, gap = 210, 5
+    rows, row, used = [], [], 0
+    for cat, ((bg, fg), names) in enumerate(TOOLS):
+        for n in names:
+            w = text_width(n) + 9
+            if row and used + gap + w > inner:
+                rows.append((row, used))
+                row, used = [], 0
+            used += (gap if row else 0) + w
+            row.append((n, w, bg, fg, cat))
+    rows.append((row, used))
+
+    bh = 14 + len(rows) * 17
+    c = Canvas(282, bh + 32)
+    bx, bw = 4, 226
+    c.rect(bx, 2, bw, bh, WOOD)
+    c.frame(bx, 2, bw, bh, INK)
+    c.rect(bx + 5, 7, bw - 10, bh - 10, FELT)
+    c.frame(bx + 4, 6, bw - 8, bh - 8, WOOD2)
+    for y in range(11, bh - 4, 6):
+        for x in range(bx + 9, bx + bw - 8, 6):
             c.px(x, y, FELT2)
-    c.rect(30, 124, 6, 8, WOOD2)
-    c.rect(246, 124, 6, 8, WOOD2)
-    for row, ((bg, fg), names) in enumerate(TOOLS):
-        widths = [text_width(n) + 9 for n in names]
-        gap = 5
-        x = 141 - (sum(widths) + gap * (len(names) - 1)) // 2
-        y = 12 + row * 18
-        for n, w in zip(names, widths):
+    c.rect(bx + 26, bh + 2, 6, 8, WOOD2)
+    c.rect(bx + bw - 32, bh + 2, 6, 8, WOOD2)
+    for r, (row, used) in enumerate(rows):
+        x = bx + bw // 2 - used // 2
+        y = 12 + r * 17
+        for n, w, bg, fg, cat in row:
             c.base()
             c.rect(x + w // 2 - 1, y - 2, 3, 2, GREY2)
             c.rect(x + 1, y + 1, w, 13, FELT2)
             c.rrect(x, y, w, 13, bg, INK)
-            c.rect(x + 1, y + 11, w - 2, 1, INK2 if bg != INK else GREY)
+            c.rect(x + 1, y + 11, w - 2, 1, INK2)
             c.text(x + 5, y + 3, n, fg)
-            c.layer(f"t{row}")
-            c.rrect(x - 1, y - 1, w + 2, 15, None)
+            c.layer(f"t{cat}")
             c.frame(x - 1, y - 1, w + 2, 15, YEL)
-            c.px(x - 1, y - 1, None)
-            c.px(x + w, y - 1, None)
-            c.px(x - 1, y + 13, None)
-            c.px(x + w, y + 13, None)
+            for cx, cy in [(x - 1, y - 1), (x + w, y - 1), (x - 1, y + 13), (x + w, y + 13)]:
+                c.px(cx, cy, None)
             x += w + gap
     c.base()
-    caption(c, 134, "Pick the tool after you know the problem")
-    css = ".cur{animation:cu 1s step-end infinite}@keyframes cu{0%{opacity:1}50%{opacity:0}}"
+    # me, taking a photo of the board
+    floor = bh + 10
+    me.standing(c, 238, floor - 78)
+    c.layer("flash")
+    for dx, dy in [(0, -2), (-2, 0), (2, 0), (0, 2), (-2, -2), (2, -2), (-2, 2), (2, 2)]:
+        c.px(273 + dx, floor - 85 + dy, GLOW)
+    c.px(273, floor - 85, "#ffffff")
+    c.base()
+    caption(c, floor, "Pick the tool after you know the problem")
+    css = ".cur{animation:cu 1s step-end infinite}@keyframes cu{0%{opacity:1}50%{opacity:0}}" + BLINK
+    css += ".flash{opacity:0;animation:fl 4s step-end infinite}@keyframes fl{0%{opacity:0}90%{opacity:1}94%{opacity:0}}"
     n = len(TOOLS)
     for i in range(n):
         a, b = round(i * 100 / n, 2), round((i + 1) * 100 / n, 2)
@@ -403,27 +420,24 @@ def seat():
     c.rect(0, 72, 282, 1, WOOD2)
     # table
     tx = 116
-    c.rect(tx, 52, 50, 3, WOOD)
-    c.rect(tx, 55, 50, 1, WOOD2)
-    c.rect(tx + 6, 56, 3, 16, WOOD2)
-    c.rect(tx + 41, 56, 3, 16, WOOD2)
-    c.rect(tx + 8, 64, 34, 2, WOOD2)
-    # laptop on the table
-    c.rect(tx + 16, 38, 18, 13, GREY2)
-    c.frame(tx + 16, 38, 18, 13, INK)
-    c.rect(tx + 18, 40, 14, 9, INK)
-    c.rect(tx + 19, 41, 6, 1, YEL)
-    c.rect(tx + 21, 43, 8, 1, "#8fd3a8")
-    c.rect(tx + 21, 45, 5, 1, "#8fb4ee")
-    c.rect(tx + 13, 51, 24, 1, GREY)
-    cup(c, tx + 3, 44, "a")
-    cup(c, tx + 39, 44, "b")
-    chair(c, 92, 42, False)
-    chair(c, 172, 42, True)
+    c.rect(tx - 6, 56, 3, 16, WOOD2)
+    c.rect(tx + 53, 56, 3, 16, WOOD2)
+    c.rect(tx - 4, 64, 58, 2, WOOD2)
+    # me, behind the table with my coffee
+    me.bust(c, tx - 8, 22)
+    c.rect(tx - 12, 52, 74, 3, WOOD)
+    c.rect(tx - 12, 55, 74, 1, WOOD2)
+    cup(c, tx + 30, 44, "a")
+    c.rect(tx + 26, 46, 4, 3, me.PAL["s"])
+    c.frame(tx + 25, 45, 6, 5, INK)
+    c.rect(tx + 26, 46, 4, 3, me.PAL["s"])
+    c.px(tx + 27, 46, me.PAL["g"])
+    chair(c, 182, 42, True)
+    cup(c, tx + 50, 44, "b")
     # a note on the free chair
-    c.rect(176, 52, 9, 6, CREAM)
-    c.frame(176, 52, 9, 6, INK)
-    c.rect(178, 54, 5, 1, RED)
+    c.rect(186, 52, 9, 6, CREAM)
+    c.frame(186, 52, 9, 6, INK)
+    c.rect(188, 54, 5, 1, RED)
     palm_pot(c, 22, 40)
     palm_pot(c, 234, 40)
     caption(c, 80, "Bring the problem. The coffee's on me")
@@ -431,7 +445,7 @@ def seat():
         ".cur{animation:cu 1s step-end infinite}@keyframes cu{0%{opacity:1}50%{opacity:0}}"
         ".a0,.b1{animation:cu 1.2s step-end infinite}"
         ".a1,.b0{animation:cu 1.2s step-end infinite reverse}"
-    )
+    ) + BLINK
     return c, css
 
 
@@ -442,8 +456,8 @@ def write(name, c, title, css):
 
 if __name__ == "__main__":
     c, css = office()
-    write("office.svg", c, "A pixel-art staff pass: Fadwa Ali, Tech Lead, Forward Deployed Engineer, Riyadh, here to fix the real problem. Behind it, a desk by a window over the Riyadh skyline at sunset, with a laptop typing code, a phone app and a cup of coffee.", css)
+    write("office.svg", c, "A pixel-art staff pass: Fadwa Ali, Tech Lead, Forward Deployed Engineer, Riyadh, here to fix the real problem. The pass shows me drawn in pixels: long black hair, a yellow top and a smile, in front of the Riyadh skyline. Behind it, I sit at a desk typing on a laptop covered in stickers, by a window over the city at sunset.", css)
     c, css = tools()
-    write("tools.svg", c, "A pin board of tools: TypeScript, JavaScript, Dart, PHP, Python, SQL, Vue, Nuxt, React, Next.js, Flutter, Tailwind, Node.js, Fastify, Laravel, Prisma, Keycloak, MySQL, PostgreSQL, Firebase, OpenSearch, AWS Lambda, API Gateway, S3, Serverless, Docker, Cypress, i18n and RTL, Stripe, CI/CD and Jira. The caption says: pick the tool after you know the problem.", css)
+    write("tools.svg", c, "I stand next to a pin board, taking a photo of it with my phone. The board holds TypeScript, JavaScript, Dart, PHP, Python, SQL, Vue, Nuxt, React, Next.js, Flutter, Tailwind, Node.js, Fastify, Laravel, Prisma, Keycloak, MySQL, PostgreSQL, Firebase, OpenSearch, AWS Lambda, API Gateway, S3, Serverless, Docker, Cypress, i18n and RTL, Stripe, CI/CD and Jira. The caption says: pick the tool after you know the problem.", css)
     c, css = seat()
-    write("seat.svg", c, "A table by an arched window at sunset with a laptop, two cups of coffee and an empty chair. The caption says: bring the problem, the coffee is on me.", css)
+    write("seat.svg", c, "I sit at a table by an arched window at sunset, holding my coffee. A second cup waits by an empty chair. The caption says: bring the problem, the coffee is on me.", css)

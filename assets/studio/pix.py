@@ -155,13 +155,6 @@ class Canvas:
             x += (len(g[0]) + 1) * scale
         return x
 
-    def image(self, x, y, img):
-        """Paste a small RGB PIL image pixel for pixel."""
-        for j in range(img.height):
-            for i in range(img.width):
-                r, g, b = img.getpixel((i, j))[:3]
-                self.px(x + i, y + j, f"#{r:02x}{g:02x}{b:02x}")
-
 
 def _paths(pixels):
     by_colour = defaultdict(list)

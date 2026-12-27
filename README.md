@@ -28,7 +28,7 @@ I built three national platforms for the Government of Sudan, full stack, each w
 - **[ROITA Academy](https://roita.org)** (volunteer): an e-learning platform with a course catalogue, lesson player, teacher studio and admin roles.
 - **[GiveHope](https://github.com/Fadwahigga/GiveHope)** and **[donation-api](https://github.com/Fadwahigga/donation-api)**: donations and micro-payments over MTN Mobile Money, with an Arabic and English Flutter app.
 
-Also: EVADORE, Tareeqe, Khatmah, Trust Band Travel and more on my [portfolio](https://fadwaali.netlify.app).
+Also: EVADORE, Tareeqe, Khatmah, Trust Band Travel and more on my [portfolio](https://www.fadwaali.tech).
 
 ### What I work with
 
@@ -51,6 +51,6 @@ B.Sc. Computer Science, University of Khartoum. Arabic (native), English (profes
 
 <p><img src="assets/seat.svg" width="100%" alt="A table by an arched window at sunset with a laptop, two cups of coffee and an empty chair. The caption says: bring the problem, the coffee is on me."></p>
 
-Tell me on [LinkedIn](https://linkedin.com/in/fadwa-ali) or at [fadwa.ali20@gmail.com](mailto:fadwa.ali20@gmail.com). More of my work is on my [portfolio](https://fadwaali.netlify.app).
+Tell me on [LinkedIn](https://linkedin.com/in/fadwa-ali) or at [fadwa.ali20@gmail.com](mailto:fadwa.ali20@gmail.com). More of my work is on my [portfolio](https://www.fadwaali.tech).
 
 ![Visitor number](https://komarev.com/ghpvc/?username=Fadwahigga&color=d4502c&style=flat-square&label=visitor+no.)

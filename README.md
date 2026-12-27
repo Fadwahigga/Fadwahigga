@@ -1,139 +1,56 @@
-# Fadwa Ali  
-**Full-Stack Software Developer**
+<p><img src="assets/office.svg" width="100%" alt="A pixel-art staff pass: Fadwa Ali, Tech Lead, Forward Deployed Engineer, Riyadh, here to fix the real problem. Behind it, a desk by a window over the Riyadh skyline at sunset, with a laptop typing code, a phone app and a cup of coffee."></p>
 
-Saudi Arabia (Riyadh) · Open to Remote & Relocation  
+I'm a tech lead and forward deployed engineer in Riyadh. I sit with the people who will use a system, find the problem that costs them the most time, and put a working version in their hands. Then I stay responsible for it.
 
-[![Email](https://img.shields.io/badge/Email-fadwa.ali20%40gmail.com-red?style=flat-square&logo=gmail)](mailto:fadwa.ali20@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-fadwa--ali-blue?style=flat-square&logo=linkedin)](https://linkedin.com/in/fadwa-ali)
-[![GitHub](https://img.shields.io/badge/GitHub-Fadwahigga-black?style=flat-square&logo=github)](https://github.com/Fadwahigga)
-[![Portfolio](https://img.shields.io/badge/Portfolio-fadwaali.netlify.app-green?style=flat-square&logo=vercel)](https://fadwaali.netlify.app)
+For four years I've done this for teams in Saudi Arabia, Canada, Qatar, Uganda, Egypt and Sudan: a heavy-equipment rental marketplace, a fintech wallet, national government platforms in Sudan, a care app for non-speaking people, and products that are Arabic and English from the first screen.
 
----
+### How I work
 
-## About Me
+I don't start with code. I start with one real request and follow it from the first message to the last step, until I can see where the time goes. Then we pick the problem worth fixing first, and a small working version ships within days. The team uses it, and we make it better from there.
 
-I am a Full-Stack Software Developer with experience building **scalable web and mobile applications** across SaaS, healthcare, education, fintech, and communication platforms.
+Three things I always do myself: I talk to the users until I know what they really need, I take every release through QA and UAT, and I own what happens in production after it ships.
 
-My work focuses on **clean architecture, performance, security, and maintainability**, with strong hands-on experience in **cloud-native systems**, serverless architectures, multilingual applications (i18n), and CI/CD pipelines. I enjoy solving complex problems and collaborating with cross-functional teams in Agile environments.
+### Government platforms
 
----
+I built three national platforms for the Government of Sudan, full stack, each with a CMS so their teams publish content themselves:
 
-## Tech Stack
+- **[National Bug Bounty and Vulnerability Disclosure Platform](https://bugbounty.sd/en)**: where security researchers report vulnerabilities to Sudanese organizations and the national agency tracks them. Separate portals for researchers, organizations and the agency, Keycloak SSO across three realms, optional national digital ID login, and deadline tracking with escalation. Arabic first, with English.
+- **[Sudanese Cybersecurity Authority](https://www.sca.gov.sd/ar)**: the authority's official website.
+- **[Ministry of Minerals](https://www.mom.gov.sd/ar)**: the ministry's official website.
 
-### Languages
-![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=flat-square&logo=javascript)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript)
-![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python)
-![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3)
+### What I've shipped
 
-### Frontend
-![Vue.js](https://img.shields.io/badge/Vue.js-35495E?style=flat-square&logo=vue.js)
-![Nuxt.js](https://img.shields.io/badge/Nuxt.js-00DC82?style=flat-square&logo=nuxt.js)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js)
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-38B2AC?style=flat-square&logo=tailwind-css)
+- **[Moedatech](https://www.moedatech.net/en)** (Tech Lead, now): Moedatech OS, where suppliers manage their fleet, projects and yards and receive matching rental requests, and the renter app, where contractors post a request, compare offers and agree terms.
+- **[Moro](https://moroapp.ca)** (Technical Architect): a care companion app for non-speaking people. Flutter app, serverless AWS backend, React admin dashboard and Next.js site.
+- **Adila Wallet**: full-stack work on a fintech wallet, which I presented at Web Summit Qatar 2026.
+- **[Momenta Analytics](https://www.momentaanalytics.com)**: web apps and data platforms on Next.js and Vue, with large datasets searchable in AWS OpenSearch.
+- **Maturity360 / Al Radar**: a bilingual platform for EFQM, ITQAN and ISO 9001 assessments, from evidence to improvement actions and reports.
+- **[ROITA Academy](https://roita.org)** (volunteer): an e-learning platform with a course catalogue, lesson player, teacher studio and admin roles.
+- **[GiveHope](https://github.com/Fadwahigga/GiveHope)** and **[donation-api](https://github.com/Fadwahigga/donation-api)**: donations and micro-payments over MTN Mobile Money, with an Arabic and English Flutter app.
 
-### Backend & APIs
-![Node.js](https://img.shields.io/badge/Node.js-43853D?style=flat-square&logo=node.js)
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel)
-![Prisma](https://img.shields.io/badge/Prisma-0C344B?style=flat-square&logo=prisma)
-![JWT](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens)
+Also: EVADORE, Tareeqe, Khatmah, Trust Band Travel and more on my [portfolio](https://fadwaali.netlify.app).
 
-### Cloud & DevOps
-![AWS](https://img.shields.io/badge/AWS-FF9900?style=flat-square&logo=amazonaws)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase)
-![CI/CD](https://img.shields.io/badge/CI%2FCD-2088FF?style=flat-square&logo=githubactions)
+### What I work with
 
-### Databases
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat-square&logo=postgresql)
+<p><img src="assets/tools.svg" width="100%" alt="A pin board of tools: TypeScript, JavaScript, Dart, PHP, Python, SQL, Vue, Nuxt, React, Next.js, Flutter, Tailwind, Node.js, Fastify, Laravel, Prisma, Keycloak, MySQL, PostgreSQL, Firebase, OpenSearch, AWS Lambda, API Gateway, S3, Serverless, Docker, Cypress, i18n and RTL, Stripe, CI/CD and Jira. The caption says: pick the tool after you know the problem."></p>
 
-### Testing & Tools
-![Cypress](https://img.shields.io/badge/Cypress-17202C?style=flat-square&logo=cypress)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git)
-![Jira](https://img.shields.io/badge/Jira-0052CC?style=flat-square&logo=jira)
-![Bitbucket](https://img.shields.io/badge/Bitbucket-0052CC?style=flat-square&logo=bitbucket)
+<details>
+<summary>The full list</summary>
 
----
+- **Languages:** JavaScript, TypeScript, Dart, PHP, Python, C/C++, SQL, HTML/CSS
+- **Frontend and mobile:** Vue.js, Nuxt.js, React, Next.js, Flutter (BLoC, GetX, Provider), Tailwind CSS, Payload CMS, three.js
+- **Backend and data:** Node.js, Express, Fastify, Laravel (Sanctum, Filament), Prisma, Drizzle, MySQL, PostgreSQL, REST APIs, JWT, Auth.js, Keycloak SSO, Firebase
+- **Cloud and DevOps:** AWS Lambda, API Gateway, S3, OpenSearch, CloudWatch, Serverless Framework, Docker, CI/CD, GitHub, Bitbucket, Turborepo and pnpm monorepos
+- **Quality and process:** Cypress, QA and UAT, SEO, i18n and Arabic RTL, payments (Stripe, MTN MoMo, MyFatoorah), Agile, Jira
 
-## Selected Projects
+</details>
 
-### Moro App  
-Assistive communication mobile application empowering non-speaking individuals.  
-**Platform:** iOS  
+B.Sc. Computer Science, University of Khartoum. Arabic (native), English (professional).
 
-**Tech:** Flutter · AWS Lambda · Prisma · MySQL · Firebase  
-**Focus:** Accessibility, secure authentication, scalable serverless architecture  
-**Link:** https://apps.apple.com/us/app/moro/id6748877131
+### So, which problem costs your team the most time?
 
----
+<p><img src="assets/seat.svg" width="100%" alt="A table by an arched window at sunset with a laptop, two cups of coffee and an empty chair. The caption says: bring the problem, the coffee is on me."></p>
 
-### GiveHope  
-Donation and fundraising mobile application with telecom payment integration.  
-**Platform:** Mobile  
+Tell me on [LinkedIn](https://linkedin.com/in/fadwa-ali) or at [fadwa.ali20@gmail.com](mailto:fadwa.ali20@gmail.com). More of my work is on my [portfolio](https://fadwaali.netlify.app).
 
-**Tech:** Flutter · Node.js · TypeScript · Prisma · MySQL  
-**Focus:** Fintech integration, secure transactions, social impact  
-**Link:** https://github.com/Fadwahigga/GiveHope
-
----
-
-### DillX  
-SaaS platform automating investment due diligence and risk assessment.  
-**Platform:** Web  
-
-**Tech:** Vue.js · Node.js · AWS · Prisma · MySQL  
-**Focus:** Secure APIs, role-based access, scalable cloud architecture  
-**Link:** https://app.dillx.com/sign-in
-
----
-
-### 3D Portfolio Platform  
-Interactive 3D portfolio inspired by terminal and simulation environments.  
-**Platform:** Web  
-
-**Tech:** Next.js · React · TypeScript · Three.js  
-**Focus:** Advanced UI/UX, 3D visualization, creative engineering  
-**Link:** https://lnkd.in/dtq86VZq
-
----
-
-### CAMS Training & Consulting  
-CMS-driven e-learning platform for non-technical content editors.  
-**Platform:** Web  
-
-**Tech:** Next.js · Payload CMS · Tailwind CSS  
-**Focus:** CMS optimization, performance, maintainability  
-**Link:** https://cams-kw.com
-
----
-
-## Education
-
-**Bachelor of Science in Computer Science**  
-University of Khartoum — 2023
-
----
-
-## Volunteering
-
-**Software Developer — Sudanese Development House**  
-- Built and maintained a youth entrepreneurship platform.
-
-**Moderator — She In Technology**  
-- Facilitated online problem-solving sessions using LeetCode.
-
----
-
-## Contact
-
-Open to full-time roles, consulting opportunities, and technical collaboration.
-
-- Portfolio: https://fadwaali.netlify.app  
-- LinkedIn: https://linkedin.com/in/fadwa-ali  
-- Email: fadwa.ali20@gmail.com
+![Visitor number](https://komarev.com/ghpvc/?username=Fadwahigga&color=d4502c&style=flat-square&label=visitor+no.)
